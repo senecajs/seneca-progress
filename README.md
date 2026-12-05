@@ -152,4 +152,15 @@ No description provided.
 
 ## Contributing
 
+The tests are TypeScript and run on the Node.js test runner
+(`node:test`) with `node:assert/strict`, on Node.js 24 or later
+(`.nvmrc` selects 24). `npm run build` compiles `src/` and `test/`, and
+`npm test` runs the compiled tests in `dist-test/`:
+
+```sh
+npm install
+npm run build
+npm test
+```
+
 ## Background

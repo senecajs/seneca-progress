@@ -1,6 +1,6 @@
 /* Copyright © 2026 Seneca Project Contributors, MIT License. */
 import { describe, test } from 'node:test'
-import { expect } from '@hapi/code'
+import assert from 'node:assert/strict'
 
 import Seneca from 'seneca'
 import SenecaMsgTest from 'seneca-msg-test'
@@ -14,8 +14,8 @@ import BasicMessages from './basic.messages'
 describe('progress', () => {
   test('happy', async () => {
     // console.log(Progress)
-    expect(Progress).exist()
-    expect(ProgressDoc).exist()
+    assert.ok(null != Progress)
+    assert.ok(null != ProgressDoc)
     const seneca = Seneca({ legacy: false })
       .test()
       .use('@seneca/entity')
@@ -30,8 +30,8 @@ describe('progress', () => {
       kind: 'simple',
     })
     // console.log('p0', p0)
-    expect(p0.ok).true()
-    expect(p0.item).includes({
+    assert.equal(p0.ok, true)
+    assert.partialDeepStrictEqual(p0.item, {
       kind: 'simple',
       step: 10,
       start: 0,
@@ -44,8 +44,8 @@ describe('progress', () => {
       id: p0.item.id,
     })
     // console.log('p0g0', p0g0)
-    expect(p0g0.ok).true()
-    expect(p0g0.item).includes({
+    assert.equal(p0g0.ok, true)
+    assert.partialDeepStrictEqual(p0g0.item, {
       kind: 'simple',
       step: 10,
       start: 0,
@@ -59,8 +59,8 @@ describe('progress', () => {
       full: true,
     })
     // console.log('p0g1', p0g1)
-    expect(p0g1.ok).true()
-    expect(p0g1.item).includes({
+    assert.equal(p0g1.ok, true)
+    assert.partialDeepStrictEqual(p0g1.item, {
       kind: 'simple',
       step: 10,
       start: 0,
@@ -68,15 +68,15 @@ describe('progress', () => {
       val: 0,
       status: 'active',
     })
-    expect(p0g1.list).equal([])
+    assert.deepEqual(p0g1.list, [])
 
     let p0u0 = await seneca.post('sys:progress,update:progress', {
       id: p0.item.id,
       how: 'step',
     })
     // console.log('p0u0', p0u0)
-    expect(p0u0.ok).true()
-    expect(p0u0.item).includes({
+    assert.equal(p0u0.ok, true)
+    assert.partialDeepStrictEqual(p0u0.item, {
       entity$: '-/sys/progress',
       kind: 'simple',
       step: 10,
@@ -85,17 +85,17 @@ describe('progress', () => {
       val: 10,
       status: 'active',
     })
-    expect(p0u0.entry).includes({
+    assert.partialDeepStrictEqual(p0u0.entry, {
       entity$: '-/sys/progressentry',
     })
-    expect(p0u0.list).equal([])
+    assert.deepEqual(p0u0.list, [])
 
     let p0u0g0 = await seneca.post('sys:progress,get:progress', {
       id: p0u0.item.id,
     })
     // console.log('p0u0g0', p0u0g0)
-    expect(p0u0g0.ok).true()
-    expect(p0u0g0.item).includes({
+    assert.equal(p0u0g0.ok, true)
+    assert.partialDeepStrictEqual(p0u0g0.item, {
       entity$: '-/sys/progress',
       kind: 'simple',
       step: 10,
@@ -104,15 +104,15 @@ describe('progress', () => {
       val: 10,
       status: 'active',
     })
-    expect(p0u0g0.list).equal([])
+    assert.deepEqual(p0u0g0.list, [])
 
     let p0u0g1 = await seneca.post('sys:progress,get:progress', {
       id: p0u0.item.id,
       full: true,
     })
     // console.log('p0u0g1', p0u0g1)
-    expect(p0u0g1.ok).true()
-    expect(p0u0g1.item).includes({
+    assert.equal(p0u0g1.ok, true)
+    assert.partialDeepStrictEqual(p0u0g1.item, {
       entity$: '-/sys/progress',
       kind: 'simple',
       step: 10,
@@ -121,7 +121,7 @@ describe('progress', () => {
       val: 10,
       status: 'active',
     })
-    expect(p0u0g1.list[0]).includes({
+    assert.partialDeepStrictEqual(p0u0g1.list[0], {
       entity$: '-/sys/progressentry',
     })
 
@@ -133,8 +133,8 @@ describe('progress', () => {
       full: true,
     })
     // console.log('p0u1', p0u1)
-    expect(p0u1.ok).true()
-    expect(p0u1.item).includes({
+    assert.equal(p0u1.ok, true)
+    assert.partialDeepStrictEqual(p0u1.item, {
       entity$: '-/sys/progress',
       kind: 'simple',
       step: 10,
@@ -143,14 +143,14 @@ describe('progress', () => {
       val: 100,
       status: 'active',
     })
-    expect(p0u1.entry).includes({
+    assert.partialDeepStrictEqual(p0u1.entry, {
       entity$: '-/sys/progressentry',
       note: 'aaa',
     })
-    expect(p0u1.list[0]).includes({
+    assert.partialDeepStrictEqual(p0u1.list[0], {
       entity$: '-/sys/progressentry',
     })
-    expect(p0u1.list[1]).includes({
+    assert.partialDeepStrictEqual(p0u1.list[1], {
       entity$: '-/sys/progressentry',
       note: 'aaa',
     })

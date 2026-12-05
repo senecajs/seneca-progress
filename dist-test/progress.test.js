@@ -5,7 +5,7 @@ var __importDefault = (this && this.__importDefault) || function (mod) {
 Object.defineProperty(exports, "__esModule", { value: true });
 /* Copyright © 2026 Seneca Project Contributors, MIT License. */
 const node_test_1 = require("node:test");
-const code_1 = require("@hapi/code");
+const strict_1 = __importDefault(require("node:assert/strict"));
 const seneca_1 = __importDefault(require("seneca"));
 const seneca_msg_test_1 = __importDefault(require("seneca-msg-test"));
 // import { Maintain } from '@seneca/maintain'
@@ -15,8 +15,8 @@ const basic_messages_1 = __importDefault(require("./basic.messages"));
 (0, node_test_1.describe)('progress', () => {
     (0, node_test_1.test)('happy', async () => {
         // console.log(Progress)
-        (0, code_1.expect)(__2.default).exist();
-        (0, code_1.expect)(__1.default).exist();
+        strict_1.default.ok(null != __2.default);
+        strict_1.default.ok(null != __1.default);
         const seneca = (0, seneca_1.default)({ legacy: false })
             .test()
             .use('@seneca/entity')
@@ -29,8 +29,8 @@ const basic_messages_1 = __importDefault(require("./basic.messages"));
             kind: 'simple',
         });
         // console.log('p0', p0)
-        (0, code_1.expect)(p0.ok).true();
-        (0, code_1.expect)(p0.item).includes({
+        strict_1.default.equal(p0.ok, true);
+        strict_1.default.partialDeepStrictEqual(p0.item, {
             kind: 'simple',
             step: 10,
             start: 0,
@@ -42,8 +42,8 @@ const basic_messages_1 = __importDefault(require("./basic.messages"));
             id: p0.item.id,
         });
         // console.log('p0g0', p0g0)
-        (0, code_1.expect)(p0g0.ok).true();
-        (0, code_1.expect)(p0g0.item).includes({
+        strict_1.default.equal(p0g0.ok, true);
+        strict_1.default.partialDeepStrictEqual(p0g0.item, {
             kind: 'simple',
             step: 10,
             start: 0,
@@ -56,8 +56,8 @@ const basic_messages_1 = __importDefault(require("./basic.messages"));
             full: true,
         });
         // console.log('p0g1', p0g1)
-        (0, code_1.expect)(p0g1.ok).true();
-        (0, code_1.expect)(p0g1.item).includes({
+        strict_1.default.equal(p0g1.ok, true);
+        strict_1.default.partialDeepStrictEqual(p0g1.item, {
             kind: 'simple',
             step: 10,
             start: 0,
@@ -65,14 +65,14 @@ const basic_messages_1 = __importDefault(require("./basic.messages"));
             val: 0,
             status: 'active',
         });
-        (0, code_1.expect)(p0g1.list).equal([]);
+        strict_1.default.deepEqual(p0g1.list, []);
         let p0u0 = await seneca.post('sys:progress,update:progress', {
             id: p0.item.id,
             how: 'step',
         });
         // console.log('p0u0', p0u0)
-        (0, code_1.expect)(p0u0.ok).true();
-        (0, code_1.expect)(p0u0.item).includes({
+        strict_1.default.equal(p0u0.ok, true);
+        strict_1.default.partialDeepStrictEqual(p0u0.item, {
             entity$: '-/sys/progress',
             kind: 'simple',
             step: 10,
@@ -81,16 +81,16 @@ const basic_messages_1 = __importDefault(require("./basic.messages"));
             val: 10,
             status: 'active',
         });
-        (0, code_1.expect)(p0u0.entry).includes({
+        strict_1.default.partialDeepStrictEqual(p0u0.entry, {
             entity$: '-/sys/progressentry',
         });
-        (0, code_1.expect)(p0u0.list).equal([]);
+        strict_1.default.deepEqual(p0u0.list, []);
         let p0u0g0 = await seneca.post('sys:progress,get:progress', {
             id: p0u0.item.id,
         });
         // console.log('p0u0g0', p0u0g0)
-        (0, code_1.expect)(p0u0g0.ok).true();
-        (0, code_1.expect)(p0u0g0.item).includes({
+        strict_1.default.equal(p0u0g0.ok, true);
+        strict_1.default.partialDeepStrictEqual(p0u0g0.item, {
             entity$: '-/sys/progress',
             kind: 'simple',
             step: 10,
@@ -99,14 +99,14 @@ const basic_messages_1 = __importDefault(require("./basic.messages"));
             val: 10,
             status: 'active',
         });
-        (0, code_1.expect)(p0u0g0.list).equal([]);
+        strict_1.default.deepEqual(p0u0g0.list, []);
         let p0u0g1 = await seneca.post('sys:progress,get:progress', {
             id: p0u0.item.id,
             full: true,
         });
         // console.log('p0u0g1', p0u0g1)
-        (0, code_1.expect)(p0u0g1.ok).true();
-        (0, code_1.expect)(p0u0g1.item).includes({
+        strict_1.default.equal(p0u0g1.ok, true);
+        strict_1.default.partialDeepStrictEqual(p0u0g1.item, {
             entity$: '-/sys/progress',
             kind: 'simple',
             step: 10,
@@ -115,7 +115,7 @@ const basic_messages_1 = __importDefault(require("./basic.messages"));
             val: 10,
             status: 'active',
         });
-        (0, code_1.expect)(p0u0g1.list[0]).includes({
+        strict_1.default.partialDeepStrictEqual(p0u0g1.list[0], {
             entity$: '-/sys/progressentry',
         });
         let p0u1 = await seneca.post('sys:progress,update:progress', {
@@ -126,8 +126,8 @@ const basic_messages_1 = __importDefault(require("./basic.messages"));
             full: true,
         });
         // console.log('p0u1', p0u1)
-        (0, code_1.expect)(p0u1.ok).true();
-        (0, code_1.expect)(p0u1.item).includes({
+        strict_1.default.equal(p0u1.ok, true);
+        strict_1.default.partialDeepStrictEqual(p0u1.item, {
             entity$: '-/sys/progress',
             kind: 'simple',
             step: 10,
@@ -136,14 +136,14 @@ const basic_messages_1 = __importDefault(require("./basic.messages"));
             val: 100,
             status: 'active',
         });
-        (0, code_1.expect)(p0u1.entry).includes({
+        strict_1.default.partialDeepStrictEqual(p0u1.entry, {
             entity$: '-/sys/progressentry',
             note: 'aaa',
         });
-        (0, code_1.expect)(p0u1.list[0]).includes({
+        strict_1.default.partialDeepStrictEqual(p0u1.list[0], {
             entity$: '-/sys/progressentry',
         });
-        (0, code_1.expect)(p0u1.list[1]).includes({
+        strict_1.default.partialDeepStrictEqual(p0u1.list[1], {
             entity$: '-/sys/progressentry',
             note: 'aaa',
         });
