@@ -27,3 +27,8 @@ history.
 * `repository.url` uses `git+https`, `publishConfig` sets public access, and
   the package includes `CHANGES.md` but not the TypeScript build information
   file `dist/tsconfig.tsbuildinfo`, which the build now writes into `dist/`.
+* The tests use `node:assert/strict` instead of `@hapi/code`, which is
+  removed. `equal` is `equal` or `deepEqual`, `exist` is a null check,
+  `true` is an `equal` to `true`, and `includes` is
+  `partialDeepStrictEqual`. The 3 tests are the same. The repository has an
+  `.nvmrc` that selects Node.js 24.
