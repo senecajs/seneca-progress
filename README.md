@@ -79,16 +79,16 @@ No description provided.
 
 
 * __kind__ : _string_
-* __step__ : _number_ (optional, default: `0`)
-* __start__ : _number_ (optional, default: `0`)
-* __end__ : _number_ (optional, default: `0`)
-* __code__ : _string_ (optional, default: ``)
-* __owner__ : _string_ (optional, default: ``)
-* __ref__ : _string_ (optional, default: ``)
-* __user_id__ : _string_ (optional, default: ``)
-* __custom__ : _object_ (optional, default: `{}`)
-* __note__ : _string_ (optional, default: ``)
-* __expire__ : _number_ (optional, default: `0`)
+* __step__ : _number_ (optional)
+* __start__ : _number_ (optional)
+* __end__ : _number_ (optional)
+* __code__ : _string_ (optional)
+* __owner__ : _string_ (optional)
+* __ref__ : _string_ (optional)
+* __user_id__ : _string_ (optional)
+* __custom__ : _object_ (optional)
+* __note__ : _string_ (optional)
+* __expire__ : _number_ (optional)
 
 
 ----------
@@ -130,11 +130,11 @@ No description provided.
 
 * __id__ : _string_
 * __how__ : _any_ (optional, default: `undefined`)
-* __val__ : _number_ (optional, default: `0`)
-* __status__ : _string_ (optional, default: ``)
-* __code__ : _string_ (optional, default: ``)
-* __custom__ : _object_ (optional, default: `{}`)
-* __note__ : _string_ (optional, default: ``)
+* __val__ : _number_ (optional)
+* __status__ : _string_ (optional)
+* __code__ : _string_ (optional)
+* __custom__ : _object_ (optional)
+* __note__ : _string_ (optional)
 
 
 ----------
